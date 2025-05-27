@@ -1,0 +1,15 @@
+#!/usr/bin/env lua
+
+local function dirname(path)
+  return path:match("^(.*)/") or "."
+end
+
+local source = debug.getinfo(1, "S").source
+local script_path = source:sub(2)
+local root = dirname(script_path) .. "/.."
+
+package.path = package.path
+  .. ";" .. root .. "/src/?.lua"
+  .. ";" .. root .. "/src/commands/?.lua"
+
+require("cli").main(arg)
